@@ -1,0 +1,66 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3347 >>
+stream
+BT /F2 16.00 Tf 1 0 0 1 50.00 787.00 Tm (Chain of custody report) Tj ET
+BT /F1 12.00 Tf 1 0 0 1 50.00 761.00 Tm (Log integrity: INTACT \(3 entries\)) Tj ET
+BT /F3 8.00 Tf 1 0 0 1 50.00 745.50 Tm (Head hash: c9a66ccf0dfda842a77b05676b8d52e3d59a8813b7dab4e51c08c38cf4c00f6c) Tj ET
+BT /F2 12.00 Tf 1 0 0 1 50.00 722.00 Tm (EV-001: laptop-image.E01) Tj ET
+BT /F3 8.00 Tf 1 0 0 1 50.00 706.50 Tm (SHA-256: b22abb27e10b1370966b2ab0f446a15913801c4e7e7156d28c9f7a68b790fa15) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 695.00 Tm (Size: 65536 bytes) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 682.50 Tm (Current holder: Lab analyst) Tj ET
+BT /F3 8.00 Tf 1 0 0 1 50.00 670.00 Tm (Exhibit head hash: c9a66ccf0dfda842a77b05676b8d52e3d59a8813b7dab4e51c08c38cf4c00f6c) Tj ET
+BT /F3 6.50 Tf 1 0 0 1 35.00 654.50 Tm (#    | Time \(UTC\)           | Action   | From   | To      | Reason                                                                    ) Tj ET
+BT /F3 6.50 Tf 1 0 0 1 35.00 644.50 Tm (--------------------------------------------------------------------------------------------------------------------------------------) Tj ET
+BT /F3 6.50 Tf 1 0 0 1 35.00 634.50 Tm (1    | 2026-12-19T13:37:46Z | add      | -      | Akshay  | Seized at scene, sealed in anti-static bag                                ) Tj ET
+BT /F3 6.50 Tf 1 0 0 1 35.00 624.50 Tm (     |                      |          |        | Shibu   |                                                                           ) Tj ET
+BT /F3 6.50 Tf 1 0 0 1 35.00 614.50 Tm (3    | 2026-12-19T13:37:46Z | handover | Akshay | Lab     | Imaging and analysis                                                      ) Tj ET
+BT /F3 6.50 Tf 1 0 0 1 35.00 604.50 Tm (     |                      |          | Shibu  | analyst |                                                                           ) Tj ET
+BT /F2 12.00 Tf 1 0 0 1 50.00 578.50 Tm (EV-002: phone-extract.zip) Tj ET
+BT /F3 8.00 Tf 1 0 0 1 50.00 563.00 Tm (SHA-256: ac4b9792a8bd6c59be164b518e95a64da2e8c62bc80dc9db0a5a2853e0f42559) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 551.50 Tm (Size: 32768 bytes) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 539.00 Tm (Current holder: Akshay Shibu) Tj ET
+BT /F3 8.00 Tf 1 0 0 1 50.00 526.50 Tm (Exhibit head hash: 7d8e8146ff4f0019b69406524d3b2eb9454d17f1dbbbdacae41e6d59e058878c) Tj ET
+BT /F3 6.50 Tf 1 0 0 1 35.00 511.00 Tm (#    | Time \(UTC\)           | Action | From | To     | Reason                                                                         ) Tj ET
+BT /F3 6.50 Tf 1 0 0 1 35.00 501.00 Tm (--------------------------------------------------------------------------------------------------------------------------------------) Tj ET
+BT /F3 6.50 Tf 1 0 0 1 35.00 491.00 Tm (2    | 2026-12-19T13:37:46Z | add    | -    | Akshay | Logical extraction from handset                                                ) Tj ET
+BT /F3 6.50 Tf 1 0 0 1 35.00 481.00 Tm (     |                      |        |      | Shibu  |                                                                                ) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 457.00 Tm (This report was generated from the log. It shows the log has not been edited since the head) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 50.00 444.50 Tm (hash above was produced; it does not prove who the people named are.) Tj ET
+BT /F1 8.00 Tf 1 0 0 1 50.00 30.00 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000415 00000 n 
+0000000561 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3960
+%%EOF

@@ -87,7 +87,10 @@ const exhibits: Exhibit[] = [
         ],
         meta: ['Python', 'SHA-256', '118 tests', 'MIT'],
         limit: 'It detects tampering, it does not prevent it, and an unsigned entry does not prove who wrote it.',
-        links: [{ label: 'github.com/Akshay473/custody-log', href: 'https://github.com/Akshay473/custody-log' }],
+        links: [
+            { label: 'Sample report (PDF)', href: 'https://github.com/Akshay473/portfolio/blob/main/samples/custody-log-report.pdf' },
+            { label: 'github.com/Akshay473/custody-log', href: 'https://github.com/Akshay473/custody-log' },
+        ],
     },
     {
         id: 'ex-02',
@@ -103,7 +106,10 @@ const exhibits: Exhibit[] = [
         ],
         meta: ['Python', 'Email headers', '13 tests', 'MIT'],
         limit: 'It reports signals, not verdicts. The judgement of whether a mail is malicious stays with the analyst.',
-        links: [{ label: 'github.com/Akshay473/mail-evidence-checker', href: 'https://github.com/Akshay473/mail-evidence-checker' }],
+        links: [
+            { label: 'Sample report', href: 'https://github.com/Akshay473/portfolio/blob/main/samples/mail-evidence-report.md' },
+            { label: 'github.com/Akshay473/mail-evidence-checker', href: 'https://github.com/Akshay473/mail-evidence-checker' },
+        ],
     },
     {
         id: 'ex-03',
@@ -137,8 +143,10 @@ const exhibits: Exhibit[] = [
             'Career Mode inside it is a training game: you work an analyst\'s first days on a simulated work computer.',
         ],
         meta: ['GRC', 'ISO 27001', '518 tests', 'Private'],
-        limit: 'The repository is private and the app is not hosted, so there is no public link. Ask me and I will walk you through it.',
-        links: [],
+        limit: 'The code stays private and the app is not hosted, so there is no repository link. The walkthrough is a recording of the app running on its own made-up sample data.',
+        links: [
+            { label: 'Walkthrough (recording)', href: 'https://github.com/Akshay473/portfolio/blob/main/media/grc-pilot-walkthrough.gif' },
+        ],
     },
 ];
 

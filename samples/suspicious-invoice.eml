@@ -1,0 +1,58 @@
+From: PayPal Service <service@paypal-secure-check.example>
+To: accounts@example.org
+Subject: Urgent: your account will be limited within 24 hours
+Date: Sat, 19 Dec 2026 13:37:50 -0000
+Message-ID: <20261219120000.7f3a@paypal-secure-check.example>
+Reply-To: recovery@mail-relay.example
+Return-Path: <bounce@mail-relay.example>
+Authentication-Results: mx.example.org; spf=fail
+ smtp.mailfrom=paypal-secure-check.example; dkim=none; dmarc=fail
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7774617496541047956=="
+
+--===============7774617496541047956==
+Content-Type: multipart/alternative;
+ boundary="===============4561895920386720577=="
+
+--===============4561895920386720577==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear customer,
+
+We detected unusual activity. Your account will be limited within 24 hours un=
+less you verify your account.
+
+Confirm here: paypal.com/verify-account
+
+Or use the secure portal: http://193.51.12.7/login
+
+Thank you,
+PayPal Security Team
+
+--===============4561895920386720577==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body>
+<p>Dear customer,</p>
+<p>We detected unusual activity. <b>Verify your account</b> within 24 hours.<=
+/p>
+<p><a href=3D"http://paypal.com.secure-login.example/verify">paypal.com/verif=
+y-account</a></p>
+<form action=3D"http://193.51.12.7/collect" method=3D"post"><input name=3D"pa=
+ssword"></form>
+</body></html>
+
+--===============4561895920386720577==--
+
+--===============7774617496541047956==
+Content-Type: application/x-msdownload
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQgZmFrZSBpbnZvaWNlIGJ5dGVzIGZvciB0aGUgc2FtcGxl
+
+--===============7774617496541047956==--
