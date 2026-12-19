@@ -211,7 +211,7 @@ function useSceneProgress(active: boolean) {
             const span = Math.max(1, el.offsetHeight - vh);
             const p = Math.min(1, Math.max(0, -rect.top / span));
             el.style.setProperty('--p', p.toFixed(3));
-            if (p > 0.04) el.classList.add('is-seen');
+            if (p > 0.04 || rect.top < vh * 0.7) el.classList.add('is-seen');
         };
         const onScroll = () => {
             if (!raf) raf = requestAnimationFrame(update);
@@ -237,6 +237,130 @@ function Scene({ id, className = '', children }: { id: string; className?: strin
             <div className="cf-stage">{children}</div>
         </section>
     );
+}
+
+/** Thin rail on the right that tracks how far through the file you are. */
+function ProgressRail() {
+    const [p, setP] = useState(0);
+    useEffect(() => {
+        let raf = 0;
+        const update = () => {
+            raf = 0;
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - window.innerHeight;
+            const v = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
+            setP(v);
+            doc.style.setProperty('--gp', v.toFixed(3));
+        };
+        const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+            if (raf) cancelAnimationFrame(raf);
+        };
+    }, []);
+    return (
+        <div className="cf-rail" aria-hidden="true">
+            <span className="cf-rail-track" />
+            <span className="cf-rail-fill" style={{ transform: `scaleY(${p})` }} />
+            <span className="cf-rail-head" style={{ top: `${(p * 100).toFixed(2)}%` }} />
+            <span className="cf-rail-num">{String(Math.round(p * 100)).padStart(2, '0')}</span>
+        </div>
+    );
+}
+
+/** A heading that assembles word by word once its scene is on screen. */
+function Words({ text }: { text: string }) {
+    const parts = text.split(' ');
+    return (
+        <>
+            {parts.map((w, i) => (
+                <span className="cf-word" key={w + i} style={{ ['--i' as never]: i }}>
+                    <span>{w}</span>
+                </span>
+            ))}
+        </>
+    );
+}
+
+/** A hash or case number that ticks through random hex before settling on the real value. */
+function Ticker({ text, className }: { text: string; className?: string }) {
+    const ref = useRef<HTMLElement | null>(null);
+    const flat = React.useContext(FlatContext);
+    const [shown, setShown] = useState(text);
+
+    useEffect(() => {
+        if (flat) { setShown(text); return; }
+        const el = ref.current;
+        if (!el) return;
+        let raf = 0;
+        let done = false;
+        const hex = '0123456789abcdef';
+        const io = new IntersectionObserver((entries) => {
+            if (!entries[0]?.isIntersecting || done) return;
+            done = true;
+            const t0 = performance.now();
+            const step = (t: number) => {
+                const k = Math.min(1, (t - t0) / 850);
+                if (k >= 1) { setShown(text); return; }
+                const cut = Math.floor(text.length * k);
+                let tail = '';
+                for (let i = cut; i < text.length; i += 1) tail += hex[Math.floor(Math.random() * 16)];
+                setShown(text.slice(0, cut) + tail);
+                raf = requestAnimationFrame(step);
+            };
+            raf = requestAnimationFrame(step);
+        }, { threshold: 0.35 });
+        io.observe(el);
+        return () => { io.disconnect(); if (raf) cancelAnimationFrame(raf); };
+    }, [text, flat]);
+
+    return <code ref={ref as never} className={className}>{shown}</code>;
+}
+
+/** Subtle tilt that follows the pointer. Off on touch and in the flat / reduced state. */
+function useTilt(max = 6) {
+    const ref = useRef<HTMLDivElement | null>(null);
+    const flat = React.useContext(FlatContext);
+    useEffect(() => {
+        const el = ref.current;
+        if (!el || flat) return;
+        let raf = 0;
+        let px = 0;
+        let py = 0;
+        const apply = () => {
+            raf = 0;
+            el.style.setProperty('--rx', `${(-py * max).toFixed(2)}deg`);
+            el.style.setProperty('--ry', `${(px * max).toFixed(2)}deg`);
+        };
+        const move = (e: PointerEvent) => {
+            if (e.pointerType === 'touch') return;
+            const r = el.getBoundingClientRect();
+            px = (e.clientX - r.left) / r.width - 0.5;
+            py = (e.clientY - r.top) / r.height - 0.5;
+            if (!raf) raf = requestAnimationFrame(apply);
+        };
+        const leave = () => {
+            px = 0; py = 0;
+            if (!raf) raf = requestAnimationFrame(apply);
+        };
+        el.addEventListener('pointermove', move);
+        el.addEventListener('pointerleave', leave);
+        return () => {
+            el.removeEventListener('pointermove', move);
+            el.removeEventListener('pointerleave', leave);
+            if (raf) cancelAnimationFrame(raf);
+        };
+    }, [flat, max]);
+    return ref;
+}
+
+function Tilt({ children, className = '', max }: { children: React.ReactNode; className?: string; max?: number }) {
+    const ref = useTilt(max);
+    return <div ref={ref} className={`cf-tilt ${className}`}>{children}</div>;
 }
 
 const FlatContext = React.createContext(true);
@@ -397,7 +521,7 @@ function Subject() {
                 </div>
                 <div className="cf-subject-data">
                     <p className="cf-kicker">Case file · {caseNo}</p>
-                    <h1 className="cf-name">Akshay Shibu</h1>
+                    <h1 className="cf-name"><Words text="Akshay Shibu" /></h1>
                     <dl className="cf-fields">
                         <div className="cf-field-row" style={{ ['--d' as never]: 0.05 }}>
                             <dt>Subject</dt>
@@ -416,7 +540,7 @@ function Subject() {
                             <dd className="cf-live">Open to DFIR and SOC roles</dd>
                         </div>
                     </dl>
-                    <p className="cf-hashline"><span>SHA-256</span><code>{subjectHash}</code></p>
+                    <p className="cf-hashline"><span>SHA-256</span><Ticker text={subjectHash} /></p>
                     <p className="cf-scroll-hint">Scroll to turn the file <span aria-hidden="true">↓</span></p>
                 </div>
             </div>
@@ -435,11 +559,11 @@ function Finding() {
                 <p className="cf-finding-line" style={{ ['--d' as never]: 0.16 }}>
                     I build with AI assistance and I test what I ship. Each exhibit below says what it does, what it does not do, and how it is tested. A tool that quietly fails is worse than no tool at all.
                 </p>
-                <div className="cf-counters">
+                <Tilt className="cf-counters" max={5}>
                     <div className="cf-counter"><span className="cf-counter-num">04</span><span>exhibits in this file</span></div>
                     <div className="cf-counter"><span className="cf-counter-num">649</span><span>automated tests in the three I wrote</span></div>
                     <div className="cf-counter"><span className="cf-counter-num">03</span><span>public repos you can read</span></div>
-                </div>
+                </Tilt>
             </div>
         </Scene>
     );
@@ -453,7 +577,7 @@ function ExhibitScene({ exhibit }: { exhibit: Exhibit }) {
                     <span className="cf-ex-num">Exhibit {exhibit.num}</span>
                     <span className="cf-ex-tag">{exhibit.tag}</span>
                 </header>
-                <h2 className="cf-ex-name">{exhibit.name}</h2>
+                <h2 className="cf-ex-name"><Words text={exhibit.name} /></h2>
                 <p className="cf-ex-title">{exhibit.title}</p>
                 <ul className="cf-ex-lines">
                     {exhibit.lines.map((line, i) => (
@@ -471,13 +595,13 @@ function ExhibitScene({ exhibit }: { exhibit: Exhibit }) {
                         <span>What it does not do</span>{exhibit.limit}
                     </p>
                     {exhibit.links.length > 0 ? (
-                        <div className="cf-ex-links" style={{ ['--d' as never]: 0.7 }}>
+                        <Tilt className="cf-ex-links" max={7}>
                             {exhibit.links.map((link) => (
                                 <a key={link.href} className="cf-ex-link" href={link.href} target="_blank" rel="noreferrer noopener">
                                     {link.label}<span aria-hidden="true"> ↗</span>
                                 </a>
                             ))}
-                        </div>
+                        </Tilt>
                     ) : (
                         <p className="cf-ex-links cf-ex-private" style={{ ['--d' as never]: 0.7 }}>No public link · walkthrough on request</p>
                     )}
@@ -496,7 +620,8 @@ function BreakScene() {
         <Scene id="break" className="cf-break-scene">
             <div className="cf-break">
                 <p className="cf-kicker">Closing beat</p>
-                <h2 className="cf-break-title">The chain breaks at entry 2</h2>
+                <h2 className="cf-break-title"><Words text="The chain breaks at entry 2" /></h2>
+                <span className="cf-stamp" aria-hidden="true">Chain broken</span>
                 <ol className="cf-chain cf-chain-scrub">
                     {rows.map((row, i) => {
                         const isBroken = i > 0;
@@ -549,6 +674,8 @@ export function App() {
     return (
         <FlatContext.Provider value={flat || reduced}>
             <div className={`cf${flat ? ' is-flat' : ''}${reduced ? ' is-still' : ''}`}>
+                <div className="cf-aura" aria-hidden="true" />
+                <ProgressRail />
                 <div className="cf-topbar">
                     <span className="cf-topbar-case">Case file · {caseNo}</span>
                     <span className="cf-topbar-status">Status: active</span>
