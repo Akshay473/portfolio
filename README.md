@@ -2,6 +2,8 @@
 
 My portfolio, built as a case file instead of a normal scrolling page. It is a single-page React + TypeScript site: the page opens on the subject (a portrait, a case number, a hash line), then each project is a numbered exhibit, and the whole thing moves as you scroll.
 
+Live: https://akshay473.github.io/portfolio/
+
 ## What is in the file
 
 - **Exhibit 01 - custody-log.** A chain of custody log that can prove it has not been edited. SHA-256 per entry, each entry chained to the one before it, switchable lab formats, PDF export, import from an Excel or CSV register.
